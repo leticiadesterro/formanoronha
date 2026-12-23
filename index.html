@@ -24,8 +24,10 @@ const convite = {
   nome: "Noronha",
   marca: "FormaNoronha",
   curso: "Medicina",
-  foto: "NORONHA",
+  foto: "NORONHA.jpeg",
   whatsapp: "559883281005",
+
+  fundoFinal: "fundo final.webp",
 
   corFundo: "#061910",
   corMusgo: "#283822",
@@ -94,11 +96,14 @@ main {
   position: fixed;
   inset: 0;
   z-index: 9999;
+
   background: var(--musgo);
+
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
+
   transition: opacity .6s, visibility .6s;
 }
 
@@ -118,9 +123,11 @@ main {
   width: 28px;
   height: 28px;
   margin-top: 30px;
+
   border: 1px solid #dfbb7b40;
   border-top-color: var(--destaque);
   border-radius: 50%;
+
   animation: girar 1s linear infinite;
 }
 
@@ -146,33 +153,44 @@ main {
   height: 100svh;
   overflow: hidden;
   isolation: isolate;
+
   background: var(--fundo-foto);
 }
 
 /* =========================================
-   FOTO
+   FOTO ATRÁS DO ENVELOPE
 ========================================= */
 
 .foto {
   position: absolute;
+  z-index: 0;
+
   top: var(--deslocamento);
   left: 0;
+
   width: 100%;
   height: calc(100% - var(--deslocamento));
+
   object-fit: cover;
   object-position: var(--posicao);
+
+  opacity: 1;
+  display: block;
 }
 
 /* =========================================
-   FADE VERDE-MUSGO
+   TONALIDADE VERDE-MUSGO
 ========================================= */
 
 .capa::after {
   content: "";
   position: absolute;
   inset: 0;
+
   background: var(--musgo);
-  opacity: 1;
+
+  opacity: .24;
+
   pointer-events: none;
   z-index: 1;
 }
@@ -182,12 +200,15 @@ main {
 }
 
 @keyframes revelarFoto {
+
   from {
-    opacity: 1;
+    opacity: .24;
   }
+
   to {
     opacity: .13;
   }
+
 }
 
 /* =========================================
@@ -198,6 +219,7 @@ main {
   position: absolute;
   inset: 40% 0 0;
   z-index: 2;
+
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
@@ -213,6 +235,8 @@ main {
 
   text-align: center;
   opacity: 0;
+
+  pointer-events: none;
 }
 
 .capa.revelada .identidade {
@@ -220,14 +244,17 @@ main {
 }
 
 @keyframes revelarTexto {
+
   from {
     opacity: 0;
     transform: translateY(12px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
   }
+
 }
 
 .save-capa {
@@ -245,6 +272,7 @@ main {
   font-size: clamp(72px, 23vw, 105px);
   font-weight: 400;
   line-height: 1.2;
+
   color: var(--destaque);
 
   text-shadow:
@@ -260,33 +288,45 @@ main {
 }
 
 /* =========================================
-   ENVELOPE
+   ENVELOPE TRANSPARENTE
 ========================================= */
 
 .envelope {
   position: absolute;
   inset: 0;
+
   width: 100%;
   height: 100%;
   z-index: 10;
 
+  -webkit-appearance: none;
+  appearance: none;
+
   border: none;
-  background: var(--musgo);
+  padding: 0;
+
+  background: transparent;
+
   overflow: hidden;
   cursor: pointer;
   touch-action: none;
+
   -webkit-tap-highlight-color: transparent;
+
   opacity: 1;
 }
 
 .frame-envelope {
   position: absolute;
   inset: 0;
+
   width: 100%;
   height: 100%;
 
   object-fit: cover;
   object-position: center;
+
+  background: transparent;
 
   opacity: 0;
   pointer-events: none;
@@ -297,10 +337,12 @@ main {
 }
 
 .envelope.deslizando {
+
   transition: transform var(--tempo-deslize)
               cubic-bezier(.55,.05,.35,1);
 
   transform: translateY(115%);
+
   pointer-events: none;
 }
 
@@ -308,25 +350,34 @@ main {
   display: none;
 }
 
+/* =========================================
+   TOQUE PARA REVELAR
+========================================= */
+
 .toque-revelar {
   position: absolute;
   z-index: 20;
+
   bottom: 30px;
   left: 50%;
+
   transform: translateX(-50%);
 
   padding: 17px 24px;
   min-width: 220px;
 
   background: rgba(6, 20, 10, .88);
+
   border: 1px solid var(--destaque);
   border-radius: 40px;
 
   color: var(--destaque);
+
   font-family: 'Montserrat', sans-serif;
   font-size: 11px;
   letter-spacing: 2px;
   font-weight: 600;
+
   white-space: nowrap;
 }
 
@@ -341,8 +392,10 @@ main {
 .seta {
   position: absolute;
   z-index: 3;
+
   bottom: 20px;
   left: 50%;
+
   transform: translateX(-50%);
 
   width: 44px;
@@ -352,6 +405,7 @@ main {
   place-items: center;
 
   opacity: 0;
+
   transition: opacity .5s;
 }
 
@@ -361,6 +415,7 @@ main {
 
 .seta::after {
   content: "";
+
   width: 15px;
   height: 15px;
 
@@ -371,14 +426,20 @@ main {
 }
 
 /* =========================================
-   SEGUNDA TELA PADRÃO
+   SEGUNDA TELA COM FUNDO PERSONALIZADO
 ========================================= */
 
 .informacoes {
   position: relative;
+
   min-height: 100svh;
   padding: 65px 30px;
-  background: var(--fundo);
+
+  background-color: var(--fundo);
+  background-image: var(--fundo-final);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
 
   display: flex;
   flex-direction: column;
@@ -389,13 +450,7 @@ main {
 }
 
 .informacoes::before {
-  content: "";
-  position: absolute;
-  inset: 15px;
-
-  border: 1px solid var(--destaque);
-  opacity: .35;
-  pointer-events: none;
+  display: none;
 }
 
 .save {
@@ -407,7 +462,9 @@ main {
 .separador {
   width: 1px;
   height: 24px;
+
   background: var(--destaque);
+
   margin: 20px 0;
 }
 
@@ -420,7 +477,9 @@ main {
 
 .baile {
   margin-top: 35px;
+
   color: var(--destaque);
+
   font-size: 21px;
   font-weight: 500;
   letter-spacing: 3px;
@@ -436,6 +495,7 @@ main {
 .eventos {
   display: grid;
   grid-template-columns: 1fr 1fr;
+
   gap: 20px;
 
   width: 100%;
@@ -445,7 +505,9 @@ main {
 .evento h2 {
   font-size: 14px;
   font-weight: 500;
+
   color: var(--destaque);
+
   letter-spacing: 1px;
   line-height: 1.5;
 }
@@ -456,16 +518,20 @@ main {
 }
 
 /* =========================================
-   BOTÃO WHATSAPP
+   BOTÃO DE CONFIRMAÇÃO
 ========================================= */
 
 .botao {
   display: block;
+
   width: 100%;
   margin-top: 35px;
   padding: 19px 10px;
 
   border: 1px solid var(--destaque);
+
+  background: rgba(2, 13, 8, .45);
+
   color: var(--destaque);
 
   text-decoration: none;
@@ -481,11 +547,18 @@ main {
 
 .assinatura {
   margin-top: 18px;
+
   color: var(--destaque);
+
   font-size: 12px;
   letter-spacing: 3px;
+
   text-transform: uppercase;
 }
+
+/* =========================================
+   ACESSIBILIDADE
+========================================= */
 
 @media (prefers-reduced-motion: reduce) {
 
@@ -510,6 +583,7 @@ main {
     animation: none;
     opacity: 1;
   }
+
 }
 
 </style>
@@ -517,7 +591,7 @@ main {
 
 <body class="travado">
 
-<!-- CARREGAMENTO -->
+<!-- TELA DE CARREGAMENTO -->
 
 <div class="carregamento" id="carregamento" role="status">
 
@@ -547,7 +621,8 @@ main {
 
     </div>
 
-    <a href="#informacoes" class="seta"
+    <a href="#informacoes"
+       class="seta"
        aria-label="Ver informações"></a>
 
     <!-- ENVELOPE -->
@@ -612,17 +687,27 @@ main {
 <script>
 
 // =========================================
-// APLICAR PERSONALIZAÇÃO
+// PERSONALIZAÇÃO AUTOMÁTICA
 // =========================================
 
 const raiz = document.documentElement.style;
 
 raiz.setProperty('--fundo', convite.corFundo);
+
 raiz.setProperty('--musgo', convite.corMusgo);
+
 raiz.setProperty('--destaque', convite.corDestaque);
+
 raiz.setProperty('--fundo-foto', convite.fundoFoto);
+
 raiz.setProperty('--posicao', convite.posicaoFoto);
+
 raiz.setProperty('--deslocamento', convite.deslocamentoFoto);
+
+raiz.setProperty(
+  '--fundo-final',
+  'url("' + convite.fundoFinal + '")'
+);
 
 raiz.setProperty(
   '--tempo-deslize',
@@ -646,9 +731,13 @@ document.getElementById('assinatura').textContent =
   convite.marca + ' • 2027';
 
 const capa = document.getElementById('capa');
+
 const foto = document.getElementById('foto');
+
 const envelope = document.getElementById('envelope');
+
 const toque = document.getElementById('toque');
+
 const loading = document.getElementById('carregamento');
 
 const movimentoReduzido = window.matchMedia(
@@ -659,56 +748,53 @@ const esperar = ms =>
   new Promise(resolve => setTimeout(resolve, ms));
 
 // =========================================
-// CARREGAR FOTO AUTOMATICAMENTE
+// CARREGAR FOTO
 // =========================================
-
-const extensoes = [
-  'png', 'jpg', 'jpeg', 'webp',
-  'PNG', 'JPG', 'JPEG', 'WEBP'
-];
-
-const arquivos = [
-  ...extensoes.map(ext => convite.foto + '.' + ext),
-  ...extensoes.map(ext =>
-    convite.foto.toLowerCase() + '.' + ext
-  )
-];
 
 function carregarFoto() {
 
   return new Promise(resolve => {
 
-    let tentativa = 0;
-
     foto.onload = () => resolve(true);
 
     foto.onerror = function() {
 
-      tentativa++;
+      foto.style.display = 'none';
 
-      if (tentativa < arquivos.length) {
+      capa.style.background = convite.corMusgo;
 
-        foto.src = arquivos[tentativa];
+      resolve(false);
 
-      } else {
-
-        foto.style.display = 'none';
-
-        capa.style.background = convite.corMusgo;
-
-        resolve(false);
-
-      }
     };
 
-    foto.src = arquivos[0];
+    foto.src = convite.foto;
 
   });
 
 }
 
 // =========================================
-// PRÉ-CARREGAR AS CINCO IMAGENS
+// PRÉ-CARREGAR FUNDO FINAL
+// =========================================
+
+function carregarFundoFinal() {
+
+  return new Promise(resolve => {
+
+    const img = new Image();
+
+    img.onload = () => resolve(true);
+
+    img.onerror = () => resolve(false);
+
+    img.src = convite.fundoFinal;
+
+  });
+
+}
+
+// =========================================
+// PRÉ-CARREGAR CINCO FRAMES
 // =========================================
 
 const frames = convite.envelope.map(arquivo => {
@@ -716,7 +802,9 @@ const frames = convite.envelope.map(arquivo => {
   const img = document.createElement('img');
 
   img.className = 'frame-envelope';
+
   img.alt = '';
+
   img.setAttribute('aria-hidden', 'true');
 
   envelope.prepend(img);
@@ -736,10 +824,11 @@ const frames = convite.envelope.map(arquivo => {
 });
 
 // =========================================
-// ANIMAÇÃO DE ABERTURA
+// ANIMAÇÃO DO ENVELOPE
 // =========================================
 
 let framesDisponiveis = [];
+
 let abrindo = false;
 
 function mostrarFrame(indice) {
@@ -784,7 +873,7 @@ async function abrirEnvelope() {
 
   }
 
-  // REPRODUZIR AS CINCO IMAGENS
+  // ABERTURA PROGRESSIVA DO ENVELOPE
 
   for (let i = 0; i < framesDisponiveis.length; i++) {
 
@@ -794,7 +883,7 @@ async function abrirEnvelope() {
 
   }
 
-  // REVELAR FOTO
+  // REVELAR IDENTIDADE VISUAL
 
   capa.classList.add('revelada');
 
@@ -811,7 +900,7 @@ async function abrirEnvelope() {
 envelope.addEventListener('click', abrirEnvelope);
 
 // =========================================
-// INICIAR CONVITE
+// INICIALIZAR CONVITE
 // =========================================
 
 async function iniciar() {
@@ -820,7 +909,9 @@ async function iniciar() {
 
     carregarFoto(),
 
-    ...frames.map(frame => frame.pronto)
+    ...frames.map(frame => frame.pronto),
+
+    carregarFundoFinal()
 
   ]);
 
@@ -851,8 +942,6 @@ async function iniciar() {
 
   }
 
-  loading.classList.add('oculto');
-
   if (framesDisponiveis.length > 0) {
 
     mostrarFrame(0);
@@ -865,9 +954,13 @@ async function iniciar() {
 
   }
 
+  loading.classList.add('oculto');
+
 }
 
+// =========================================
 // ARTE COMPLETA
+// =========================================
 
 if (convite.arteCompleta) {
 
@@ -877,7 +970,7 @@ if (convite.arteCompleta) {
 }
 
 // =========================================
-// CONFIRMAÇÃO VIA WHATSAPP
+// WHATSAPP
 // =========================================
 
 const mensagem = encodeURIComponent(
