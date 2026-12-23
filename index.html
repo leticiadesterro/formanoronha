@@ -1,0 +1,354 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#061910">
+<title>Save the Date | FormaNoronha</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400;500&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+
+<script>
+
+// PERSONALIZAÇÃO DO FORMANDO
+
+const convite = {
+  nome: "Noronha",
+  marca: "FormaNoronha",
+  curso: "Medicina",
+  foto: "NORONHA",
+  whatsapp: "559883281005",
+  corFundo: "#061910",
+  corDestaque: "#dfbb7b",
+  arteCompleta: false
+};
+
+</script>
+
+<style>
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #020a06;
+  color: #f4efe5;
+  font-family: 'Montserrat', sans-serif;
+}
+
+main {
+  width: 100%;
+  max-width: 480px;
+  margin: auto;
+}
+
+/* PRIMEIRA TELA */
+
+.capa {
+  position: relative;
+  height: 100svh;
+  overflow: hidden;
+  background: var(--fundo);
+}
+
+.foto {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.identidade {
+  position: absolute;
+  inset: 50% 0 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 30px 20px 90px;
+  background: linear-gradient(transparent, #000d);
+  text-align: center;
+}
+
+.nome {
+  font-family: 'Bodoni Moda', serif;
+  font-size: clamp(42px, 12vw, 62px);
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.curso {
+  margin-top: 14px;
+  letter-spacing: 5px;
+  font-size: 14px;
+  text-transform: uppercase;
+  color: var(--destaque);
+}
+
+.seta {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+}
+
+.seta::after {
+  content: "";
+  width: 15px;
+  height: 15px;
+  border-right: 2px solid var(--destaque);
+  border-bottom: 2px solid var(--destaque);
+  transform: rotate(45deg);
+}
+
+/* SEGUNDA TELA */
+
+.informacoes {
+  position: relative;
+  min-height: 100svh;
+  padding: 65px 30px;
+  background: var(--fundo);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.informacoes::before {
+  content: "";
+  position: absolute;
+  inset: 15px;
+  border: 1px solid var(--destaque);
+  opacity: .35;
+  pointer-events: none;
+}
+
+.save {
+  font-size: 18px;
+  letter-spacing: 5px;
+  color: var(--destaque);
+}
+
+.separador {
+  width: 1px;
+  height: 24px;
+  background: var(--destaque);
+  margin: 20px 0;
+}
+
+.data {
+  font-family: 'Bodoni Moda', serif;
+  font-size: 86px;
+  line-height: .8;
+  letter-spacing: -4px;
+}
+
+.baile {
+  margin-top: 35px;
+  color: var(--destaque);
+  font-size: 21px;
+  font-weight: 500;
+  letter-spacing: 3px;
+}
+
+.local {
+  margin-top: 12px;
+  font-size: 14px;
+  line-height: 1.6;
+  letter-spacing: 1px;
+}
+
+.eventos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  width: 100%;
+  margin-top: 35px;
+}
+
+.evento h2 {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--destaque);
+  letter-spacing: 1px;
+  line-height: 1.5;
+}
+
+.evento p {
+  font-size: 13px;
+  margin-top: 10px;
+}
+
+.botao {
+  display: block;
+  width: 100%;
+  margin-top: 35px;
+  padding: 19px 10px;
+  border: 1px solid var(--destaque);
+  color: var(--destaque);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+.botao:hover {
+  background: var(--destaque);
+  color: var(--fundo);
+}
+
+.assinatura {
+  margin-top: 18px;
+  color: var(--destaque);
+  font-size: 12px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+</style>
+</head>
+
+<body>
+
+<main>
+
+  <!-- PRIMEIRA TELA -->
+
+  <section class="capa">
+
+    <img id="foto" class="foto" alt="Foto de Noronha">
+
+    <div class="identidade" id="identidade">
+      <h1 class="nome" id="nome"></h1>
+      <p class="curso" id="curso"></p>
+    </div>
+
+    <a href="#informacoes" class="seta"
+       aria-label="Ver informações"></a>
+
+  </section>
+
+  <!-- SEGUNDA TELA PADRÃO -->
+
+  <section class="informacoes" id="informacoes">
+
+    <p class="save">SAVE THE DATE</p>
+
+    <div class="separador"></div>
+
+    <div class="data">
+      16<br>
+      01<br>
+      27
+    </div>
+
+    <h2 class="baile">BAILE DE FORMATURA</h2>
+
+    <p class="local">
+      SÃO LUÍS HALL | SHOPPING SÃO LUÍS
+    </p>
+
+    <div class="eventos">
+
+      <div class="evento">
+        <h2>CULTO ECUMÊNICO</h2>
+        <p>12 • 01 • 2027</p>
+      </div>
+
+      <div class="evento">
+        <h2>COLAÇÃO DE GRAU</h2>
+        <p>13 • 01 • 2027</p>
+      </div>
+
+    </div>
+
+    <a class="botao" id="whatsapp"
+       target="_blank" rel="noopener noreferrer">
+      CONFIRME SUA PRESENÇA
+    </a>
+
+    <p class="assinatura" id="assinatura"></p>
+
+  </section>
+
+</main>
+
+<script>
+
+document.documentElement.style.setProperty(
+  '--fundo', convite.corFundo
+);
+
+document.documentElement.style.setProperty(
+  '--destaque', convite.corDestaque
+);
+
+document.title = 'Save the Date | ' + convite.marca;
+
+document.getElementById('nome').textContent = convite.nome;
+document.getElementById('curso').textContent = convite.curso;
+
+document.getElementById('assinatura').textContent =
+  convite.marca + ' • 2027';
+
+// LOCALIZAR A FOTO AUTOMATICAMENTE
+
+const extensoes = [
+  'png', 'jpg', 'jpeg', 'webp',
+  'PNG', 'JPG', 'JPEG', 'WEBP'
+];
+
+const foto = document.getElementById('foto');
+
+const arquivos = [
+  ...extensoes.map(ext => convite.foto + '.' + ext),
+  ...extensoes.map(ext => convite.foto.toLowerCase() + '.' + ext)
+];
+
+let tentativa = 0;
+
+foto.onerror = function() {
+  tentativa++;
+
+  if (tentativa < arquivos.length) {
+    foto.src = arquivos[tentativa];
+  } else {
+    foto.onerror = null;
+  }
+};
+
+foto.src = arquivos[0];
+
+// IDENTIDADE VISUAL
+
+if (convite.arteCompleta) {
+  document.getElementById('identidade').style.display = 'none';
+}
+
+// CONFIRMAÇÃO PELO WHATSAPP
+
+const mensagem = encodeURIComponent(
+  'Pode confirmar minha presença! '
+);
+
+document.getElementById('whatsapp').href =
+  'https://wa.me/' + convite.whatsapp + '?text=' + mensagem;
+
+</script>
+
+</body>
+</html>
