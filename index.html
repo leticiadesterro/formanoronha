@@ -287,11 +287,24 @@ main {
 }
 
 .save-capa {
-  color: var(--destaque);
-  font-size: 13px;
+  position: absolute;
+  top: max(26px, calc(env(safe-area-inset-top, 0px) + 12px));
+  left: 0;
+  right: 0;
+  z-index: 2;
+
+  color: #000000;
+  text-align: center;
+  font-size: 15px;
   font-weight: 500;
   letter-spacing: 5px;
-  margin-bottom: 15px;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.capa.revelada .save-capa {
+  animation: revelarTexto 1.5s ease forwards;
 }
 
 /* NOME CURSIVO DOURADO */
@@ -667,7 +680,8 @@ main {
     opacity: .13;
   }
 
-  .capa.revelada .identidade {
+  .capa.revelada .identidade,
+  .capa.revelada .save-capa {
     animation: none;
     opacity: 1;
   }
@@ -699,9 +713,9 @@ main {
 
     <img id="foto" class="foto" alt="Foto de formatura">
 
-    <div class="identidade" id="identidade">
+    <p class="save-capa">SAVE THE DATE</p>
 
-      <p class="save-capa">SAVE THE DATE</p>
+    <div class="identidade" id="identidade">
 
       <h1 class="nome" id="nome"></h1>
 
