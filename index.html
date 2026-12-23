@@ -5,7 +5,7 @@
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#061910">
+<meta name="theme-color" content="#283822">
 <title>Save the Date | FormaNoronha</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400;500&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
@@ -21,7 +21,11 @@ const convite = {
   foto: "NORONHA",
   whatsapp: "559883281005",
   corFundo: "#061910",
+  corMusgo: "#283822",
   corDestaque: "#dfbb7b",
+  fundoFoto: "#ffffff",
+  posicaoFoto: "47% 0%",
+  deslocamentoFoto: "8%",
   arteCompleta: false
 };
 
@@ -45,10 +49,61 @@ body {
   font-family: 'Montserrat', sans-serif;
 }
 
+body.carregando {
+  overflow: hidden;
+}
+
 main {
   width: 100%;
   max-width: 480px;
   margin: auto;
+}
+
+/* TELA DE CARREGAMENTO */
+
+.carregamento {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: var(--musgo);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: opacity .6s ease, visibility .6s ease;
+}
+
+.carregamento.oculto {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.carregamento-nome {
+  font-family: 'Bodoni Moda', serif;
+  font-size: 42px;
+  color: var(--destaque);
+}
+
+.spinner {
+  width: 28px;
+  height: 28px;
+  margin-top: 30px;
+  border: 1px solid #dfbb7b40;
+  border-top-color: var(--destaque);
+  border-radius: 50%;
+  animation: girar 1s linear infinite;
+}
+
+.carregamento-texto {
+  margin-top: 18px;
+  font-size: 11px;
+  letter-spacing: 4px;
+  color: var(--destaque);
+}
+
+@keyframes girar {
+  to { transform: rotate(360deg); }
 }
 
 /* PRIMEIRA TELA */
@@ -57,38 +112,97 @@ main {
   position: relative;
   height: 100svh;
   overflow: hidden;
-  background: var(--fundo);
+  isolation: isolate;
+  background: var(--fundo-foto);
 }
 
+/* POSICIONAMENTO DA FOTO */
+
 .foto {
+  position: absolute;
+  top: var(--deslocamento);
+  left: 0;
   width: 100%;
-  height: 100%;
+  height: calc(100% - var(--deslocamento));
   object-fit: cover;
-  object-position: center;
+  object-position: var(--posicao);
 }
+
+/* FADE VERDE-MUSGO */
+
+.capa::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--musgo);
+  opacity: 1;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.capa.revelada::after {
+  animation: revelarFoto 1.5s ease-out forwards;
+}
+
+@keyframes revelarFoto {
+  from { opacity: 1; }
+  to { opacity: .13; }
+}
+
+/* IDENTIDADE VISUAL */
 
 .identidade {
   position: absolute;
-  inset: 50% 0 0;
+  inset: 40% 0 0;
+  z-index: 2;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
   align-items: center;
   padding: 30px 20px 90px;
-  background: linear-gradient(transparent, #000d);
+  background: linear-gradient(
+    transparent,
+    rgba(10, 22, 12, .35) 45%,
+    rgba(5, 15, 8, .94)
+  );
   text-align: center;
+  opacity: 0;
+}
+
+.capa.revelada .identidade {
+  animation: revelarTexto 1.5s .3s ease forwards;
+}
+
+@keyframes revelarTexto {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.save-capa {
+  color: var(--destaque);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  margin-bottom: 18px;
 }
 
 .nome {
   font-family: 'Bodoni Moda', serif;
-  font-size: clamp(42px, 12vw, 62px);
+  font-size: clamp(45px, 13vw, 65px);
   font-weight: 400;
   line-height: 1.1;
 }
 
 .curso {
-  margin-top: 14px;
-  letter-spacing: 5px;
+  margin-top: 17px;
+  letter-spacing: 6px;
   font-size: 14px;
   text-transform: uppercase;
   color: var(--destaque);
@@ -96,6 +210,7 @@ main {
 
 .seta {
   position: absolute;
+  z-index: 3;
   bottom: 20px;
   left: 50%;
   transform: translateX(-50%);
@@ -219,22 +334,59 @@ main {
   text-transform: uppercase;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .spinner {
+    animation: none;
+  }
+
+  .capa.revelada::after {
+    animation: none;
+    opacity: .13;
+  }
+
+  .capa.revelada .identidade {
+    animation: none;
+    opacity: 1;
+  }
+}
+
 </style>
 </head>
 
-<body>
+<body class="carregando">
+
+<!-- CARREGAMENTO -->
+
+<div class="carregamento" id="carregamento" role="status">
+
+  <div class="carregamento-nome" id="marcaLoading"></div>
+
+  <div class="spinner" aria-hidden="true"></div>
+
+  <p class="carregamento-texto">CARREGANDO</p>
+
+</div>
 
 <main>
 
   <!-- PRIMEIRA TELA -->
 
-  <section class="capa">
+  <section class="capa" id="capa">
 
     <img id="foto" class="foto" alt="Foto de Noronha">
 
     <div class="identidade" id="identidade">
+
+      <p class="save-capa">SAVE THE DATE</p>
+
       <h1 class="nome" id="nome"></h1>
+
       <p class="curso" id="curso"></p>
+
     </div>
 
     <a href="#informacoes" class="seta"
@@ -242,7 +394,7 @@ main {
 
   </section>
 
-  <!-- SEGUNDA TELA PADRÃO -->
+  <!-- SEGUNDA TELA -->
 
   <section class="informacoes" id="informacoes">
 
@@ -289,21 +441,48 @@ main {
 
 <script>
 
-document.documentElement.style.setProperty(
-  '--fundo', convite.corFundo
-);
+// APLICAR PERSONALIZAÇÃO
 
-document.documentElement.style.setProperty(
-  '--destaque', convite.corDestaque
-);
+const raiz = document.documentElement.style;
+
+raiz.setProperty('--fundo', convite.corFundo);
+raiz.setProperty('--musgo', convite.corMusgo);
+raiz.setProperty('--destaque', convite.corDestaque);
+raiz.setProperty('--fundo-foto', convite.fundoFoto);
+raiz.setProperty('--posicao', convite.posicaoFoto);
+raiz.setProperty('--deslocamento', convite.deslocamentoFoto);
 
 document.title = 'Save the Date | ' + convite.marca;
 
+document.getElementById('marcaLoading').textContent =
+  convite.marca;
+
 document.getElementById('nome').textContent = convite.nome;
+
 document.getElementById('curso').textContent = convite.curso;
 
 document.getElementById('assinatura').textContent =
   convite.marca + ' • 2027';
+
+// REVELAR A CAPA APÓS CARREGAR A FOTO
+
+let revelado = false;
+
+function revelarConvite() {
+
+  if (revelado) return;
+
+  revelado = true;
+
+  document.getElementById('carregamento')
+    .classList.add('oculto');
+
+  document.getElementById('capa')
+    .classList.add('revelada');
+
+  document.body.classList.remove('carregando');
+
+}
 
 // LOCALIZAR A FOTO AUTOMATICAMENTE
 
@@ -316,27 +495,49 @@ const foto = document.getElementById('foto');
 
 const arquivos = [
   ...extensoes.map(ext => convite.foto + '.' + ext),
-  ...extensoes.map(ext => convite.foto.toLowerCase() + '.' + ext)
+  ...extensoes.map(ext =>
+    convite.foto.toLowerCase() + '.' + ext
+  )
 ];
 
 let tentativa = 0;
 
+foto.onload = revelarConvite;
+
 foto.onerror = function() {
+
   tentativa++;
 
   if (tentativa < arquivos.length) {
+
     foto.src = arquivos[tentativa];
+
   } else {
-    foto.onerror = null;
+
+    foto.style.display = 'none';
+
+    document.getElementById('capa').style.background =
+      convite.corMusgo;
+
+    revelarConvite();
+
   }
+
 };
 
 foto.src = arquivos[0];
 
+// EVITAR CARREGAMENTO INFINITO
+
+setTimeout(revelarConvite, 15000);
+
 // IDENTIDADE VISUAL
 
 if (convite.arteCompleta) {
-  document.getElementById('identidade').style.display = 'none';
+
+  document.getElementById('identidade').style.display =
+    'none';
+
 }
 
 // CONFIRMAÇÃO PELO WHATSAPP
