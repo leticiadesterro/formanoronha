@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -10,6 +9,22 @@
 <title>Save the Date | FormaNoronha</title>
 
 <meta name="description" content="Reserve esta data e celebre comigo.">
+
+<!-- PRÉVIA DO LINK NO WHATSAPP -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://formanoronha.vercel.app/">
+<meta property="og:title" content="Save the Date | FormaNoronha">
+<meta property="og:description" content="A contagem regressiva começou! Reserve esta data e celebre comigo.">
+<meta property="og:image" content="https://formanoronha.vercel.app/icone.jpg">
+<meta property="og:image:secure_url" content="https://formanoronha.vercel.app/icone.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="607">
+<meta property="og:image:height" content="607">
+<meta property="og:image:alt" content="Envelope verde com selo dourado de Medicina">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://formanoronha.vercel.app/icone.jpg">
+<link rel="icon" type="image/jpeg" href="icone.jpg">
 
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400;500&family=Great+Vibes&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
 
@@ -28,6 +43,8 @@ const convite = {
   whatsapp: "559883281005",
 
   fundoFinal: "fundo final.webp",
+  dataBaile: "2027-01-16T21:00:00-03:00",
+  zoomFoto: 1.11,
 
   corFundo: "#061910",
   corMusgo: "#283822",
@@ -178,6 +195,18 @@ main {
   display: block;
 }
 
+/* ZOOM DE DESTAQUE APÓS A SAÍDA DO ENVELOPE */
+
+.capa.abertura-finalizada .foto {
+  transform-origin: 48% 25%;
+  animation: zoomDestaque 1.6s cubic-bezier(.22,.61,.36,1) both;
+}
+
+@keyframes zoomDestaque {
+  from { transform: scale(1); }
+  to { transform: scale(var(--zoom-foto, 1.11)); }
+}
+
 /* =========================================
    TONALIDADE VERDE-MUSGO
 ========================================= */
@@ -285,6 +314,60 @@ main {
   font-size: 14px;
   text-transform: uppercase;
   color: var(--destaque);
+}
+
+/* CONTAGEM REGRESSIVA */
+
+.contagem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 22px;
+  width: 100%;
+  max-width: 300px;
+}
+
+.contagem-legenda {
+  margin-bottom: 8px;
+  color: var(--destaque);
+  font-size: 10px;
+  letter-spacing: 4px;
+  font-weight: 500;
+}
+
+.contagem-valores {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: 7px;
+}
+
+.contagem-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.contagem-numero {
+  color: #f4efe5;
+  font-size: clamp(19px, 5.7vw, 26px);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 1px;
+  line-height: 1.1;
+}
+
+.contagem-unidade {
+  color: var(--destaque);
+  margin-top: 5px;
+  font-size: 9px;
+  letter-spacing: .7px;
+}
+
+@media (max-height: 700px) {
+  .identidade { padding-bottom: 70px; }
+  .nome { font-size: clamp(65px, 19vw, 90px); }
+  .contagem { margin-top: 14px; }
 }
 
 /* =========================================
@@ -570,6 +653,11 @@ main {
     animation: none;
   }
 
+  .capa.abertura-finalizada .foto {
+    animation: none;
+    transform: none;
+  }
+
   .envelope.deslizando {
     transition: none;
   }
@@ -618,6 +706,30 @@ main {
       <h1 class="nome" id="nome"></h1>
 
       <p class="curso" id="curso"></p>
+
+      <div class="contagem" id="contagem-regressiva"
+           role="timer" aria-label="Contagem regressiva para o baile de formatura">
+
+        <p class="contagem-legenda" id="contagem-legenda">FALTAM</p>
+        <div class="contagem-valores" id="contagem-valores">
+          <div class="contagem-item">
+            <span class="contagem-numero" id="dias">000</span>
+            <span class="contagem-unidade">DIAS</span>
+          </div>
+          <div class="contagem-item">
+            <span class="contagem-numero" id="horas">00</span>
+            <span class="contagem-unidade">HORAS</span>
+          </div>
+          <div class="contagem-item">
+            <span class="contagem-numero" id="minutos">00</span>
+            <span class="contagem-unidade">MIN</span>
+          </div>
+          <div class="contagem-item">
+            <span class="contagem-numero" id="segundos">00</span>
+            <span class="contagem-unidade">SEG</span>
+          </div>
+        </div>
+      </div>
 
     </div>
 
@@ -703,6 +815,7 @@ raiz.setProperty('--fundo-foto', convite.fundoFoto);
 raiz.setProperty('--posicao', convite.posicaoFoto);
 
 raiz.setProperty('--deslocamento', convite.deslocamentoFoto);
+raiz.setProperty('--zoom-foto', convite.zoomFoto);
 
 raiz.setProperty(
   '--fundo-final',
@@ -847,7 +960,7 @@ function finalizarAbertura() {
 
   envelope.classList.add('finalizado');
 
-  capa.classList.add('revelada');
+  capa.classList.add('revelada', 'abertura-finalizada');
 
   document.documentElement.classList.remove('travado');
 
@@ -968,6 +1081,41 @@ if (convite.arteCompleta) {
     'none';
 
 }
+
+// =========================================
+// CONTAGEM REGRESSIVA
+// =========================================
+
+const prazoBaile = new Date(convite.dataBaile).getTime();
+
+function atualizarContagem() {
+  const faltam = Math.max(0, Math.ceil((prazoBaile - Date.now()) / 1000));
+
+  if (!Number.isFinite(faltam)) return;
+
+  const dias = Math.floor(faltam / 86400);
+  const horas = Math.floor((faltam % 86400) / 3600);
+  const minutos = Math.floor((faltam % 3600) / 60);
+  const segundos = faltam % 60;
+
+  document.getElementById('dias').textContent =
+    String(dias).padStart(3, '0');
+  document.getElementById('horas').textContent =
+    String(horas).padStart(2, '0');
+  document.getElementById('minutos').textContent =
+    String(minutos).padStart(2, '0');
+  document.getElementById('segundos').textContent =
+    String(segundos).padStart(2, '0');
+
+  if (faltam === 0) {
+    document.getElementById('contagem-legenda').textContent =
+      'CHEGOU O GRANDE DIA!';
+    document.getElementById('contagem-valores').style.display = 'none';
+  }
+}
+
+atualizarContagem();
+setInterval(atualizarContagem, 1000);
 
 // =========================================
 // WHATSAPP
